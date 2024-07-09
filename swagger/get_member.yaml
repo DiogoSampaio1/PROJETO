@@ -1,0 +1,10 @@
+tags:
+  - 'Members'
+summary: 'Get Members'
+responses: 
+  200:
+    description: 'Successful operation'
+    schema: 
+      type: 'array'
+      item: 
+        $ref: '#definitions/Member' #

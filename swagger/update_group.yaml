@@ -1,0 +1,19 @@
+tags:
+  - 'Groups'
+summary: 'Update Group'
+parameters:
+  - in: 'body'
+    name: 'body'
+    required:
+      - group_name
+    schema:
+      properties:
+        group_name:
+          type: string
+          maxLength: 255
+        new_group_name:
+          type: string
+          maxLength: 255
+responses:
+  200:
+    description: 'Group updated successfully'

@@ -1,0 +1,20 @@
+tags:
+  - 'Groups'
+summary: 'Create Groups'
+parameters:
+  - in: 'body'
+    name: 'body'
+    required: 
+      - group_name
+    schema:
+      properties:
+        group_name:
+          type: string
+          maxLength: 255
+responses:
+  200:
+    description: 'Group created successfully'
+  400:
+    description: 'Invalid input'
+  401:
+    description: 'Already exists'

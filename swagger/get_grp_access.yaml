@@ -1,0 +1,10 @@
+tags:
+  - 'Group_Access'
+summary: 'Update Group_Access'
+responses:
+  200:
+    description: 'Successful operation'
+    schema:
+      type: 'array'
+      items:
+        $ref: '#/definitions/Group_Access'  # Reference to the Access definition
