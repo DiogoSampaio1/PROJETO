@@ -1,0 +1,130 @@
+swagger: '2.0'
+info:
+  title: Keyhub 
+  version: '1.0'
+  author:
+    name: 'Isaac Lana'
+tags:
+  - name: People
+    description: People operations
+  - name: Rooms
+    description: Room operations
+  - name: Access
+    description: Access operations
+  - name: Groups
+    description: Groups operations
+  - name: Members
+    description: Members operations
+  - name: Group_Access
+    description: Group Access operations
+
+
+definitions:
+  Person:
+    type: object
+    properties:
+      ist_number:
+        type: string
+        maxLength: 15
+      name:
+        type: string
+        maxLength: 255
+        minLength: 1
+      cellphone_number:
+        type: string
+        maxLength: 15
+      email:
+        type: string
+        maxLength: 255
+
+  Room:
+    type: object
+    properties:
+      room_id:
+        type: integer
+      room_name:
+        type: string
+        maxLength: 255
+      floor:
+        type: integer
+      is_deleted:
+        type: boolean
+
+  Access:
+    type: object
+    properties:
+      access_id:
+        type: integer
+      created_at:
+        type: string
+        format: date-time
+      ist_number:
+        type: string
+        maxLength: 15
+      room_id:
+        type: integer
+      revoked_at:
+        type: string
+        format: date
+      modified_at:
+        type: string
+        format: date-time
+      observations:
+        type: string
+        maxLength: 1024
+
+  Groups:
+    type: object
+    properties:
+      group_name:
+        type: string
+        maxLength: 15
+      group_id:
+        type: integer
+
+  Members:
+    type: object
+    properties:
+      member_id:
+        type: integer
+      group_id:
+        type: string
+        maxLength: 15
+      group_name:
+        type: string
+        maxLength: 255
+      ist_number:
+        type: string
+        maxLength: 15
+      is_removed_member:
+        type: string
+        format: date
+
+  Group_Access:
+    type: object
+    properties:
+      group_name:
+        type: string
+        maxLength: 255
+      room_name:
+          type: string
+          maxLength: 255
+      grp_access_id: 
+        type: integer
+        maxLength: 15
+      create_at: 
+        type: string
+        format: date-time
+        maxLength: 15
+      room_id:
+        type: integer
+      revoked_at:
+        type: string
+        format: date
+      modified_at: 
+        type: string
+        format: date-time
+      observations:
+        type: string
+        maxLength: 1024
+      

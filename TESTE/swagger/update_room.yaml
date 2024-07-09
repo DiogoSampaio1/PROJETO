@@ -1,0 +1,22 @@
+tags:
+  - 'Rooms'
+summary: 'Update Room'
+parameters:
+  - in: 'body'
+    name: 'body'
+    required:
+      - room_name
+    schema:
+      properties:
+        room_name:
+          type: string
+          maxLength: 255
+        floor:
+          type: string
+          maxLength: 255
+        new_room_name:
+          type: string
+          maxLength: 255
+responses:
+  200:
+    description: 'Room updated successfully'
