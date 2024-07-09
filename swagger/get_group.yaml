@@ -1,8 +1,0 @@
-tags:
-  - 'Groups'
-summary: 'Get Groups'
-responses:
-  200:
-    description: 'Successful operation'
-    schema:
-      $ref: '#/definitions/Group'  # Reference to the Room definition
