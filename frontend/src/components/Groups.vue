@@ -2,13 +2,13 @@
     <v-container>
       <v-text-field
           v-model="search"
-          label="Search"
+          label="Pesquisar..."
           prepend-inner-icon="mdi-magnify"
           variant="outlined"
           hide-details
           single-line
         ></v-text-field>
-      <v-btn color="primary" @click="openAddDialog">Add Group</v-btn>
+      <v-btn color="primary" @click="openAddDialog">Adicionar Grupo</v-btn>
       <v-data-table
         :headers="headers"
         :items="filteredItems"
@@ -32,8 +32,8 @@
           </v-card-title>
           <v-card-text>
             <v-form ref="form" v-model="valid" lazy-validation @submit.prevent>
-              <v-text-field v-model="editedItem.group_name" label="Current Group Name" :rules="rules" required></v-text-field>
-              <v-text-field v-model="editedItem.new_group_name" label="New Group Name"></v-text-field>
+              <v-text-field v-model="editedItem.group_name" label="Nome Atual do Grupo" :rules="rules" required></v-text-field>
+              <v-text-field v-model="editedItem.new_group_name" label="Novo Nome do Grupo"></v-text-field>
             </v-form>
           </v-card-text>
           <v-card-actions>
@@ -52,7 +52,7 @@
           </v-card-title>
           <v-card-text>
             <v-form ref="addForm" v-model="addValid" lazy-validation @submit.prevent>
-              <v-text-field v-model="newItem.group_name" label="Group Name" :rules="rules" required></v-text-field>
+              <v-text-field v-model="newItem.group_name" label="Nome do Grupo" :rules="rules" required></v-text-field>
             </v-form>
           </v-card-text>
           <v-card-actions>
@@ -78,8 +78,8 @@
   export default defineComponent({
     setup() {
       const headers = ref([
-        { text: 'Group ID', value: 'group_id', title: 'Group ID' },
-        { text: 'Group Name', value: 'group_name', title: 'Group Name' },
+        { text: 'ID do Grupo', value: 'group_id', title: 'ID do Grupo' },
+        { text: 'Nome do Grupo', value: 'group_name', title: 'Nome do Grupo' },
         { text: 'Actions', value: 'action', sortable: false }
       ]);
   
@@ -95,7 +95,7 @@
       const addValid = ref(false);
   
       const rules = [
-        (v: any) => !!v || 'Required',
+        (v: any) => !!v || 'Obrigatório',
       ];
   
       const formTitle = ref('');
@@ -158,7 +158,7 @@
   
       const editItem = (item: Groups) => {
         editedItem.value = { ...item, new_group_name: item.group_name };
-        formTitle.value = 'Edit Group';
+        formTitle.value = 'Editar Grupo';
         dialog.value = true;
       };
   

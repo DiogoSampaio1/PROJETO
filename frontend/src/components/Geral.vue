@@ -2,7 +2,7 @@
     <v-container>
       <v-text-field
         v-model="search"
-        label="Search"
+        label="Pesquisar..."
         prepend-inner-icon="mdi-magnify"
         variant="outlined"
         hide-details
@@ -40,13 +40,13 @@
   export default defineComponent({
     setup() {
         const headers = ref([
-        { text: 'ist_number', value: 'ist_number', title: 'IST Number' },
-        { text: 'Name', value: 'name', title: 'Name' },
-        { text: 'Group Name', value: 'group_name', title: 'Group Name' },
-        { text: 'Room Name', value: 'room_name', title: 'Room Name' },
-        { text: 'Revoked At', value: 'revoked_at', title: 'Revoked At' },
-        { text: 'Modified At', value: 'modified_at', title: 'Modified At' },
-        { text: 'Observations', value: 'observations', title: 'Observations' },
+        { text: 'Número IST', value: 'ist_number', title: 'Número IST' },
+        { text: 'Nome', value: 'name', title: 'Nome' },
+        { text: 'Nome do Grupo', value: 'group_name', title: 'Nome do Grupo' },
+        { text: 'Nome da Sala', value: 'room_name', title: 'Nome da Sala' },
+        { text: 'Data de Revogação', value: 'revoked_at', title: 'Data de Revogação' },
+        { text: 'Data de modificação', value: 'modified_at', title: 'Data de modificação' },
+        { text: 'Observações', value: 'observations', title: 'Observações' },
 
       ]);
   

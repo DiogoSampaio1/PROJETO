@@ -19,6 +19,8 @@ from datetime import datetime, date
 CONFIG_PATH = ''
 #creating app
 app = Flask(__name__)
+CORS(app)
+
 
 Swagger(app, template_file='../swagger/definitions.yaml')
 
@@ -27,7 +29,7 @@ Swagger(app, template_file='../swagger/definitions.yaml')
 # https://www.digitalocean.com/community/tutorials/how-to-use-flask-sqlalchemy-to-interact-with-databases-in-a-flask-application is a good guide 
 # https://repo.dsi.tecnico.ulisboa.pt/network-ports/application/backend for inspiration on how to structure the app
 #this exists for testitng purposes carting a global connection to the database
-engine = create_engine("mysql://diogo:Diogo12398@localhost/Keypass")
+engine = create_engine("mysql://isaac:lilreaper@localhost/keypass")
 
 
 #implementation for later use requires replacement of engine.connect() with get_db_engine().connect()
@@ -641,7 +643,7 @@ def get_grp_access():
 def create_grp_access():
     with engine.connect() as con:   
       data = request.get_json()
-    
+
     group_name = data.get('group_name')
     room_name = data.get('room_name')
     room_floor = data.get('floor')
@@ -678,6 +680,11 @@ def create_grp_access():
         
         if not room_id:
             return jsonify({'message': 'Room not found'}), 404
+        
+        query = text("SELECT * FROM Grp_ppl_access WHERE room_id = :room_id AND group_id = :group_id;").bindparams(room_id=room_id, group_id=group_id)
+
+        if con.execute(query).fetchone() is not None:
+            return jsonify({'message': 'Group access already exist update instead'}), 401
      
         insert_query = text("""
             INSERT INTO Grp_ppl_access (grp_access_id, room_id, group_id, observations, create_at, revoked_at, modified_at)
@@ -775,7 +782,7 @@ def update_grp_access():
             
         con.execute(update)
         con.commit()
-        return jsonify({'message': ' updated!'})
+        return jsonify({'message': ' updated!'}), 200
 
  
 # ===================================== PEDRO ======================================= #

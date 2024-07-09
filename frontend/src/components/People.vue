@@ -2,13 +2,13 @@
   <v-container>
     <v-text-field
         v-model="search"
-        label="Search"
+        label="Pesquisar..."
         prepend-inner-icon="mdi-magnify"
         variant="outlined"
         hide-details
         single-line
       ></v-text-field>
-    <v-btn color="primary" @click="openAddDialog">Add Person</v-btn>
+    <v-btn color="primary" @click="openAddDialog">Adicionar Pessoa</v-btn>
     <v-data-table
       :headers="headers"
       :items="filteredItems"
@@ -32,8 +32,8 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="form" v-model="valid" lazy-validation>
-            <v-text-field v-model="editedItem.name" label="Name" :rules="rules" required></v-text-field>
-            <v-text-field v-model="editedItem.cellphone_number" label="Cellphone Number" :rules="rules" required></v-text-field>
+            <v-text-field v-model="editedItem.name" label="Nome" :rules="rules" required></v-text-field>
+            <v-text-field v-model="editedItem.cellphone_number" label="Número do Telemóvel" :rules="rules" required></v-text-field>
             <v-text-field v-model="editedItem.email" label="Email" :rules="rules" required></v-text-field>
           </v-form>
         </v-card-text>
@@ -49,13 +49,13 @@
     <v-dialog v-model="addDialog" max-width="500px">
       <v-card>
         <v-card-title>
-          <span class="headline">Add Person</span>
+          <span class="headline">Adicionar Pessoa</span>
         </v-card-title>
         <v-card-text>
           <v-form ref="addForm" v-model="addValid" lazy-validation>
-            <v-text-field v-model="newItem.ist_number" label="IST Number" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.name" label="Name" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.cellphone_number" label="Cellphone Number" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.ist_number" label="Número IST" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.name" label="Nome" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.cellphone_number" label="Número do Telemóvel" :rules="rules" required></v-text-field>
             <v-text-field v-model="newItem.email" label="Email" :rules="rules" required></v-text-field>
           </v-form>
         </v-card-text>
@@ -84,9 +84,9 @@ interface Person {
 export default defineComponent({
   setup() {
     const headers = ref([
-      { text: 'IST Number', value: 'ist_number',title: 'IST Number', sortable: true},
-      { text: 'Name', value: 'name', title: 'Name'},
-      { text: 'Cellphone Number', value: 'cellphone_number',title: 'Cellphone Number'},
+      { text: 'Número IST', value: 'ist_number',title: 'Número IST', sortable: true},
+      { text: 'Nome', value: 'name', title: 'Nome'},
+      { text: 'Número do Telemóvel', value: 'cellphone_number',title: 'Número do Telemóvel'},
       { text: 'Email', value: 'email', title: 'Email'},
       { text: 'Actions', value: 'action', sortable: false }
     ]);
@@ -106,7 +106,7 @@ export default defineComponent({
     const addValid = ref(false);
 
     const rules = [
-      (v: any) => !!v || 'Required',
+      (v: any) => !!v || 'Obrigatório',
     ];
 
     const formTitle = ref('');
@@ -160,7 +160,7 @@ export default defineComponent({
 
     const editItem = (item: Person) => {
       editedItem.value = { ...item };
-      formTitle.value = 'Edit Item';
+      formTitle.value = 'Editar Pessoa';
       dialog.value = true;
     };
 

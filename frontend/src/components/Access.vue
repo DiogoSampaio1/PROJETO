@@ -2,7 +2,7 @@
   <v-container>
     <v-text-field
         v-model="search"
-        label="Search"
+        label="Pesquisar..."
         prepend-inner-icon="mdi-magnify"
         variant="outlined"
         hide-details
@@ -35,12 +35,12 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="form" v-model="valid" lazy-validation>
-            <v-text-field v-model="editedItem.ist_number" label="IST Number" :rules="rules" required readonly></v-text-field>
-            <v-text-field v-model="editedItem.ppl_name" label="Name" :rules="rules" required readonly></v-text-field>
-            <v-text-field v-model="editedItem.room_name" label="Room Name" :rules="rules" required></v-text-field>
-            <v-text-field v-model="editedItem.floor" label="Floor" :rules="rules" required></v-text-field>
-            <v-text-field v-model="editedItem.observations" label="Observations" :rules="rules" required></v-text-field>
-            <v-text-field v-model="editedItem.date" label="Date" :rules="rules" type="date" required></v-text-field>
+            <v-text-field v-model="editedItem.ist_number" label="Número IST" :rules="rules" required readonly></v-text-field>
+            <v-text-field v-model="editedItem.ppl_name" label="Nome" :rules="rules" required readonly></v-text-field>
+            <v-text-field v-model="editedItem.room_name" label="Nome da Sala" :rules="rules" required readonly></v-text-field>
+            <v-text-field v-model="editedItem.floor" label="Andar" :rules="rules" required readonly></v-text-field>
+            <v-text-field v-model="editedItem.observations" label="Observações" :rules="rules" required></v-text-field>
+            <v-text-field v-model="editedItem.date" label="Data de Revogação" :rules="rules" type="date" required></v-text-field>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -59,11 +59,11 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="addForm" v-model="addValid" lazy-validation>
-            <v-text-field v-model="newItem.ist_number" label="IST Number" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.room_name" label="Room Name" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.floor" label="Floor" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.observations" label="Observations" ></v-text-field>
-            <v-text-field v-model="newItem.date" label="Date" type="date" required></v-text-field>
+            <v-text-field v-model="newItem.ist_number" label="Número IST" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.room_name" label="Nome da Sala" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.floor" label="Andar" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.observations" label="Observações" ></v-text-field>
+            <v-text-field v-model="newItem.date" label="Data de Revogação" type="date" required></v-text-field>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -95,13 +95,13 @@ interface Access {
 export default defineComponent({
   setup() {
     const headers = ref([
-      { text: 'IST Number', value: 'ist_number', title: 'Número IST'},
-      { text: 'Name', value: 'ppl_name', title: 'Name'},
-      { text: 'Room Name', value: 'room_name', title: 'Nome da Sala'},
-      { text: 'Floor', value: 'floor', title: 'Andar'},
-      { text: 'Created At', value: 'created_at', title: 'Criado Em'},
-      { text: 'Modified At', value: 'modified_at', title: 'Modified At'},
-      { text: 'Observations', value: 'observations', title: 'Observations'},
+      { text: 'Número IST', value: 'ist_number', title: 'Número IST'},
+      { text: 'Nome', value: 'ppl_name', title: 'Nome'},
+      { text: 'Nome da Sala', value: 'room_name', title: 'Nome da Sala'},
+      { text: 'Andar', value: 'floor', title: 'Andar'},
+      { text: 'Data de modificação', value: 'created_at', title: 'Data de criação'},
+      { text: 'Data de modificação', value: 'modified_at', title: 'Data de modificação'},
+      { text: 'Observações', value: 'observations', title: 'Observações'},
       { text: 'Actions', value: 'action', sortable: false }
     ]);
 
@@ -124,7 +124,7 @@ export default defineComponent({
     const addValid = ref(false);
 
     const rules = [
-      (v: any) => !!v || 'Required',
+      (v: any) => !!v || 'Obrigatório',
     ];
 
     const formTitle = ref('');
@@ -182,7 +182,7 @@ export default defineComponent({
 
     const editItem = (item: Access) => {
       editedItem.value = { ...item };
-      formTitle.value = 'Edit Item';
+      formTitle.value = 'Editar Accesso';
       dialog.value = true;
     };
 

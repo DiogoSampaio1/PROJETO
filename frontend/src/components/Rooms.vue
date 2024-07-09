@@ -2,13 +2,13 @@
   <v-container>
     <v-text-field
         v-model="search"
-        label="Search"
+        label="Pesquisar..."
         prepend-inner-icon="mdi-magnify"
         variant="outlined"
         hide-details
         single-line
       ></v-text-field>
-    <v-btn color="primary" @click="openAddDialog">Add Room</v-btn>
+    <v-btn color="primary" @click="openAddDialog">Adicionar Sala</v-btn>
     <v-data-table
       :headers="headers"
       :items="filteredItems"
@@ -35,8 +35,8 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="form" v-model="valid" lazy-validation>
-            <v-text-field v-model="editedItem.room_name" label="Current Room Name" :rules="rules" required></v-text-field>
-            <v-text-field v-model="editedItem.new_room_name" label="New Room Name"></v-text-field>
+            <v-text-field v-model="editedItem.room_name" label="Nome Atual da Sala" :rules="rules" required></v-text-field>
+            <v-text-field v-model="editedItem.new_room_name" label="Novo Nome da Sala"></v-text-field>
             <v-text-field v-model="editedItem.floor" label="Floor" :rules="rules"></v-text-field>
           </v-form>
         </v-card-text>
@@ -56,8 +56,8 @@
         </v-card-title>
         <v-card-text>
           <v-form ref="addForm" v-model="addValid" lazy-validation>
-            <v-text-field v-model="newItem.room_name" label="Room Name" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.floor" label="Floor" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.room_name" label="Nome da Sala" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.floor" label="Andar" :rules="rules" required></v-text-field>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -84,9 +84,9 @@ interface Room {
 export default defineComponent({
   setup() {
     const headers = ref([
-      { text: 'Room ID', value: 'room_id', title: 'Room ID' },
-      { text: 'Room Name', value: 'room_name', title: 'Room Name' },
-      { text: 'Floor', value: 'floor', title: 'Floor' },
+      { text: 'Sala ID', value: 'room_id', title: 'Sala ID' },
+      { text: 'Nome da Sala', value: 'room_name', title: 'Nome da Sala' },
+      { text: 'Andar', value: 'floor', title: 'Andar' },
       { text: 'Actions', value: 'action', sortable: false }
     ]);
 
@@ -103,7 +103,7 @@ export default defineComponent({
     const addValid = ref(false);
 
     const rules = [
-      (v: any) => !!v || 'Required',
+      (v: any) => !!v || 'Obrigatório',
     ];
 
     const formTitle = ref('');
@@ -168,7 +168,7 @@ export default defineComponent({
 
     const editItem = (item: Room) => {
       editedItem.value = { ...item, new_room_name: item.room_name };
-      formTitle.value = 'Edit Room';
+      formTitle.value = 'Editar Sala';
       dialog.value = true;
     };
 

@@ -2,13 +2,13 @@
   <v-container>
     <v-text-field
       v-model="search"
-      label="Search"
+      label="Pesquisar..."
       prepend-inner-icon="mdi-magnify"
       variant="outlined"
       hide-details
       single-line
     ></v-text-field>
-    <v-btn color="primary" @click="openAddDialog">Add Member</v-btn>
+    <v-btn color="primary" @click="openAddDialog">Adicionar Membro</v-btn>
     <v-data-table
       :headers="headers"
       :items="filteredItems"
@@ -28,12 +28,12 @@
     <v-dialog v-model="addDialog" max-width="500px">
       <v-card>
         <v-card-title>
-          <span class="headline">Add Member</span>
+          <span class="headline">Adicionar Membro</span>
         </v-card-title>
         <v-card-text>
           <v-form ref="addForm" v-model="addValid" lazy-validation>
-            <v-text-field v-model="newItem.ist_number" label="IST Number" :rules="rules" required></v-text-field>
-            <v-text-field v-model="newItem.group_name" label="Group Name" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.ist_number" label="Número IST" :rules="rules" required></v-text-field>
+            <v-text-field v-model="newItem.group_name" label="Nome do Grupo" :rules="rules" required></v-text-field>
           </v-form>
         </v-card-text>
         <v-card-actions>
@@ -59,9 +59,9 @@ interface Member {
 export default defineComponent({
   setup() {
     const headers = ref([
-      { text: 'IST Number', value: 'ist_number', title: 'IST Number'},
-      { text: 'Name', value: 'name', title: 'Name'},
-      { text: 'Group Name', value: 'group_name', title: 'Group Name'},
+      { text: 'Número IST', value: 'ist_number', title: 'Número IST'},
+      { text: 'Nome', value: 'name', title: 'Nome'},
+      { text: 'Nome do Grupo', value: 'group_name', title: 'Nome do Grupo'},
       { text: 'Actions', value: 'action', sortable: false }
     ]);
 
@@ -79,7 +79,7 @@ export default defineComponent({
     const addValid = ref(false);
 
     const rules = [
-      (v: any) => !!v || 'Required',
+      (v: any) => !!v || 'Obrigatório',
     ];
 
     const formTitle = ref('');
@@ -113,7 +113,7 @@ export default defineComponent({
 
     const editItem = (item: Member) => {
       editedItem.value = { ...item };
-      formTitle.value = 'Edit Item';
+      formTitle.value = 'Editar Membro';
       dialog.value = true;
     };
 
