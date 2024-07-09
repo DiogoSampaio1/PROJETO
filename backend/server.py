@@ -29,7 +29,7 @@ Swagger(app, template_file='../swagger/definitions.yaml')
 # https://www.digitalocean.com/community/tutorials/how-to-use-flask-sqlalchemy-to-interact-with-databases-in-a-flask-application is a good guide 
 # https://repo.dsi.tecnico.ulisboa.pt/network-ports/application/backend for inspiration on how to structure the app
 #this exists for testitng purposes carting a global connection to the database
-engine = create_engine("mysql://isaac:lilreaper@localhost/keypass")
+engine = create_engine("mysql://diogo:Diogo12398@localhost/Keypass")
 
 
 #implementation for later use requires replacement of engine.connect() with get_db_engine().connect()
