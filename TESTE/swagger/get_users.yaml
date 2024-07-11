@@ -1,0 +1,8 @@
+tags:
+  - 'User'
+summary: 'Get Users'
+responses:
+  200:
+    description: 'Successful operation'
+    schema:
+      $ref: '#/definitions/Users'  

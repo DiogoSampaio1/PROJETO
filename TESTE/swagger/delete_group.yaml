@@ -1,0 +1,15 @@
+tags:
+  - 'Groups'
+summary: 'Delete Group'
+parameters:
+  - in: 'query'
+    name: 'group_name'
+    required: true
+    type: 'string'
+responses:
+  200:
+    description: 'Group deleted successfully'
+  400:
+    description: 'Invalid input'
+  404:
+    description: 'Group does not exist or is deleted'

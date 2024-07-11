@@ -1,0 +1,22 @@
+tags:
+  - 'Group_Access'
+summary: 'Revoke Group Access'
+parameters:
+  - in: 'query'
+    name: 'group_name'
+    required: true
+    type: 'string'
+    description: 'Group_name of the user to revoke access'
+  - in: 'query'
+    name: 'room_name'
+    required: true
+    type: 'string'
+    description: 'Name of the room to revoke access to'
+
+responses:
+  200:
+    description: 'Access revoked successfully'
+  400:
+    description: 'Invalid input'
+  404:
+    description: 'Access or room does not exist or is revoked'

@@ -1,0 +1,24 @@
+tags: 
+  - 'Members'
+summary: 'Remove Members'
+parameters:
+  - in: 'query'
+    name: 'ist_number'
+    required: true
+    schema:
+      type: string
+      description: IST Number of the user to remove person
+  - in: 'query'
+    name: 'group_name'
+    required: true
+    schema:
+      type: string
+      description: Group Name of the user to remove person
+
+responses:
+  200:
+    description: 'Person removed successfully'
+  400:
+    descripiton: 'Invalid Input'
+  401:
+    description: 'Person or Groups does not exist or is already removed'

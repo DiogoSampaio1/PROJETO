@@ -1,0 +1,26 @@
+tags:
+  - 'User'
+summary: 'Create Users'
+parameters:
+  - in: 'body'
+    name: 'body'
+    required:
+        - user_id
+        - passphrase
+    schema:
+     properties:
+        passphrase:
+          type: string
+        user_id: 
+          type: string
+        is_admin: 
+          type: string
+
+      
+responses:
+  200:
+    description: 'User created successfully'
+  400:
+    description: 'Invalid input'
+  404:
+    description: 'not found'

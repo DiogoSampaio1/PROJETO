@@ -1,0 +1,17 @@
+tags:
+  - 'People'
+summary: 'Update Person'
+parameters:
+  - in: 'body'
+    name: 'body'
+    required: true
+    schema:
+      $ref: '#/definitions/Person'  # Reference to the Person definition
+      required:
+        - ist_number
+responses:
+  200:
+    description: 'Person updated successfully'
+  400:
+    description: 'Invalid input'
+

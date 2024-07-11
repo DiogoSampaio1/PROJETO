@@ -1,0 +1,8 @@
+tags:
+  - 'People'
+summary: 'Get Person'
+responses:
+  200:
+    description: 'Successful operation'
+    schema:
+      $ref: '#/definitions/Person'  # Reference to the Person definition

@@ -1,0 +1,35 @@
+tags:
+  - 'Group_Access'
+summary: 'Update Group Access'
+parameters:
+  - in: 'body'
+    name: 'body'
+    required: 
+        - group_name
+        - room_name
+        - room_floor
+    schema:
+      properties:
+        group_name:
+          type: string
+          maxLength: 255
+        room_name:
+          type: string
+          maxLength: 255
+        floor:
+          type: string
+          maxLength: 255
+        observations:
+          type: string
+          maxLength: 255
+        date:
+          type: string
+          format: date
+          maxLength: 255
+responses:
+  200:
+    description: 'Access updated successfully'
+  400:
+    description: 'Invalid input'
+  404:
+    description: 'not found'
