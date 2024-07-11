@@ -1,9 +1,0 @@
-tags:
-  - 'Rooms'
-summary: 'Get Rooms'
-responses:
-  200:
-    description: 'Successful operation'
-    schema:
-      $ref: '#/definitions/Room'  # Reference to the Room definition
-
